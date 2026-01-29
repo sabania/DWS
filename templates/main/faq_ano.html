@@ -1,0 +1,293 @@
+{% extends 'base.html' %}
+
+{% block title %}FAQ Anonymisierung - Datenwertschöpfung{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="relative min-h-[50vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0 data-grid opacity-50"></div>
+    <div class="absolute top-20 right-10 w-72 h-72 bg-teal-500/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 left-20 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-6 py-24 relative z-10 w-full">
+        <div class="text-center max-w-3xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-2 glass-card rounded-full text-sm text-teal-600 dark:text-teal-400 mb-8">
+                <i class="fas fa-book-open"></i>
+                Wissensbasis
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                FAQ <span class="gradient-text">Anonymisierung</span>
+            </h1>
+            <p class="text-xl text-muted">
+                Alles, was Sie über Datenanonymisierung wissen müssen
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Links -->
+<section class="py-12 -mt-12 relative z-10">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a href="#was" class="glass-card rounded-xl p-4 text-center card-hover group">
+                <div class="w-10 h-10 bg-teal-500/10 rounded-lg flex items-center justify-center mx-auto mb-2 group-hover:bg-teal-500/20 transition-colors">
+                    <i class="fas fa-shield-alt text-teal-500"></i>
+                </div>
+                <p class="text-sm font-medium">Was ist das?</p>
+            </a>
+            <a href="#welche" class="glass-card rounded-xl p-4 text-center card-hover group">
+                <div class="w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center mx-auto mb-2 group-hover:bg-blue-500/20 transition-colors">
+                    <i class="fas fa-list text-blue-500"></i>
+                </div>
+                <p class="text-sm font-medium">Welche Daten?</p>
+            </a>
+            <a href="#sicher" class="glass-card rounded-xl p-4 text-center card-hover group">
+                <div class="w-10 h-10 bg-green-500/10 rounded-lg flex items-center justify-center mx-auto mb-2 group-hover:bg-green-500/20 transition-colors">
+                    <i class="fas fa-lock text-green-500"></i>
+                </div>
+                <p class="text-sm font-medium">Sicherheit</p>
+            </a>
+            <a href="#enterprise" class="glass-card rounded-xl p-4 text-center card-hover group">
+                <div class="w-10 h-10 bg-purple-500/10 rounded-lg flex items-center justify-center mx-auto mb-2 group-hover:bg-purple-500/20 transition-colors">
+                    <i class="fas fa-building text-purple-500"></i>
+                </div>
+                <p class="text-sm font-medium">Enterprise</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Content -->
+<section class="py-24">
+    <div class="max-w-4xl mx-auto px-6">
+
+        <!-- FAQ Item 1 -->
+        <div id="was" class="mb-8 scroll-mt-24">
+            <div class="glass-card rounded-3xl overflow-hidden">
+                <button class="w-full p-8 text-left flex items-start gap-6 group" onclick="toggleFaq(this)">
+                    <div class="w-14 h-14 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center flex-shrink-0 text-white group-hover:scale-110 transition-transform">
+                        <i class="fas fa-shield-alt text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2">Was ist Datenanonymisierung?</h3>
+                        <p class="text-muted text-sm">Grundlagen und Definition</p>
+                    </div>
+                    <i class="fas fa-chevron-down text-muted transition-transform duration-300 mt-2"></i>
+                </button>
+                <div class="faq-answer hidden px-8 pb-8">
+                    <div class="pl-20">
+                        <p class="text-muted leading-relaxed mb-4">
+                            Datenanonymisierung ist der Prozess, bei dem personenbezogene Daten so verändert werden,
+                            dass die betroffene Person nicht mehr identifiziert werden kann.
+                        </p>
+                        <div class="glass-card rounded-xl p-4 bg-teal-500/5">
+                            <p class="text-sm">
+                                <i class="fas fa-info-circle text-teal-500 mr-2"></i>
+                                <strong>Wichtig:</strong> Dies ist essentiell für den Datenschutz und die Einhaltung
+                                von Vorschriften wie der DSGVO.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div id="welche" class="mb-8 scroll-mt-24">
+            <div class="glass-card rounded-3xl overflow-hidden">
+                <button class="w-full p-8 text-left flex items-start gap-6 group" onclick="toggleFaq(this)">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0 text-white group-hover:scale-110 transition-transform">
+                        <i class="fas fa-list text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2">Welche Daten werden anonymisiert?</h3>
+                        <p class="text-muted text-sm">Unterstützte Datentypen</p>
+                    </div>
+                    <i class="fas fa-chevron-down text-muted transition-transform duration-300 mt-2"></i>
+                </button>
+                <div class="faq-answer hidden px-8 pb-8">
+                    <div class="pl-20">
+                        <p class="text-muted leading-relaxed mb-6">
+                            Unser Tool kann verschiedene Arten von personenbezogenen Daten erkennen und anonymisieren:
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="flex items-center gap-3 p-3 bg-teal-500/10 rounded-xl">
+                                <i class="fas fa-user text-teal-500"></i>
+                                <span>Namen von Personen</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-blue-500/10 rounded-xl">
+                                <i class="fas fa-envelope text-blue-500"></i>
+                                <span>E-Mail-Adressen</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-purple-500/10 rounded-xl">
+                                <i class="fas fa-map-marker-alt text-purple-500"></i>
+                                <span>Postadressen</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-pink-500/10 rounded-xl">
+                                <i class="fas fa-phone text-pink-500"></i>
+                                <span>Telefonnummern</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-orange-500/10 rounded-xl md:col-span-2">
+                                <i class="fas fa-hashtag text-orange-500"></i>
+                                <span>Andere identifizierende Zahlen (IDs, Kontonummern, etc.)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div id="sicher" class="mb-8 scroll-mt-24">
+            <div class="glass-card rounded-3xl overflow-hidden">
+                <button class="w-full p-8 text-left flex items-start gap-6 group" onclick="toggleFaq(this)">
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center flex-shrink-0 text-white group-hover:scale-110 transition-transform">
+                        <i class="fas fa-lock text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2">Ist die Anonymisierung sicher?</h3>
+                        <p class="text-muted text-sm">Technologie und Zuverlässigkeit</p>
+                    </div>
+                    <i class="fas fa-chevron-down text-muted transition-transform duration-300 mt-2"></i>
+                </button>
+                <div class="faq-answer hidden px-8 pb-8">
+                    <div class="pl-20">
+                        <p class="text-muted leading-relaxed mb-6">
+                            Unser Anonymisierungstool verwendet moderne NLP-Technologien zur Erkennung sensibler Daten.
+                        </p>
+                        <div class="flex items-start gap-4 p-4 bg-yellow-500/10 rounded-xl">
+                            <i class="fas fa-exclamation-triangle text-yellow-500 mt-1"></i>
+                            <div>
+                                <p class="font-semibold mb-1">Empfehlung</p>
+                                <p class="text-muted text-sm">
+                                    Für produktive Anwendungen empfehlen wir immer eine manuelle Überprüfung der Ergebnisse.
+                                    KI-basierte Erkennung ist sehr gut, aber nicht perfekt.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div id="enterprise" class="mb-8 scroll-mt-24">
+            <div class="glass-card rounded-3xl overflow-hidden">
+                <button class="w-full p-8 text-left flex items-start gap-6 group" onclick="toggleFaq(this)">
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0 text-white group-hover:scale-110 transition-transform">
+                        <i class="fas fa-building text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2">Kann ich das Tool für mein Unternehmen nutzen?</h3>
+                        <p class="text-muted text-sm">Lizenzierung und Enterprise-Optionen</p>
+                    </div>
+                    <i class="fas fa-chevron-down text-muted transition-transform duration-300 mt-2"></i>
+                </button>
+                <div class="faq-answer hidden px-8 pb-8">
+                    <div class="pl-20">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="w-10 h-10 bg-teal-500/10 rounded-lg flex items-center justify-center mb-4">
+                                    <i class="fas fa-flask text-teal-500"></i>
+                                </div>
+                                <h4 class="font-semibold mb-2">Prototyp (kostenlos)</h4>
+                                <p class="text-muted text-sm">Zum Testen und für kleine Projekte. Perfekt um die Funktionalität kennenzulernen.</p>
+                            </div>
+                            <div class="glass-card rounded-xl p-6 ring-2 ring-purple-500/30">
+                                <div class="w-10 h-10 bg-purple-500/10 rounded-lg flex items-center justify-center mb-4">
+                                    <i class="fas fa-rocket text-purple-500"></i>
+                                </div>
+                                <h4 class="font-semibold mb-2">Enterprise</h4>
+                                <p class="text-muted text-sm">Massgeschneiderte Lösungen für den produktiven Einsatz. Kontaktieren Sie uns!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic FAQs from DB -->
+        {% for faq in faqs %}
+        <div class="mb-8">
+            <div class="glass-card rounded-3xl overflow-hidden">
+                <button class="w-full p-8 text-left flex items-start gap-6 group" onclick="toggleFaq(this)">
+                    <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center flex-shrink-0 text-white group-hover:scale-110 transition-transform">
+                        <i class="fas fa-question text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2">{{ faq.question }}</h3>
+                        <p class="text-muted text-sm">Weitere Frage</p>
+                    </div>
+                    <i class="fas fa-chevron-down text-muted transition-transform duration-300 mt-2"></i>
+                </button>
+                <div class="faq-answer hidden px-8 pb-8">
+                    <div class="pl-20">
+                        <p class="text-muted leading-relaxed">{{ faq.answer }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-24 bg-section">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Try Demo -->
+            <div class="glass-card rounded-3xl p-8 relative overflow-hidden card-hover">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 rounded-full blur-2xl"></div>
+                <div class="relative">
+                    <div class="w-14 h-14 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mb-6 text-white">
+                        <i class="fas fa-play text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Demo ausprobieren</h3>
+                    <p class="text-muted mb-6">Testen Sie unsere Anonymisierung live und kostenlos.</p>
+                    <a href="{% url 'main:anonymization' %}" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-teal-600 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-teal-500/25 transition-all duration-300">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        Zum Tool
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="glass-card rounded-3xl p-8 relative overflow-hidden card-hover">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500/10 rounded-full blur-2xl"></div>
+                <div class="relative">
+                    <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6 text-white">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Noch Fragen?</h3>
+                    <p class="text-muted mb-6">Wir helfen Ihnen gerne persönlich weiter.</p>
+                    <a href="{% url 'main:kontakt' %}" class="inline-flex items-center gap-2 px-6 py-3 glass-card rounded-xl font-semibold hover:bg-pink-500/10 transition-all duration-300">
+                        <i class="fas fa-paper-plane"></i>
+                        Kontakt
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const icon = btn.querySelector('.fa-chevron-down');
+    answer.classList.toggle('hidden');
+    icon.classList.toggle('rotate-180');
+}
+
+// Open FAQ from URL hash
+if (window.location.hash) {
+    const target = document.querySelector(window.location.hash);
+    if (target) {
+        const btn = target.querySelector('button');
+        if (btn) toggleFaq(btn);
+    }
+}
+</script>
+{% endblock %}

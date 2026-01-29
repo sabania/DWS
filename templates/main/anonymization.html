@@ -1,0 +1,499 @@
+{% extends 'base.html' %}
+
+{% block title %}Anonymisierung - Datenwertschöpfung{% endblock %}
+
+{% block extra_css %}
+<style>
+    .entity-name { background: rgba(20, 184, 166, 0.2); border-bottom: 2px solid #14b8a6; }
+    .entity-email { background: rgba(59, 130, 246, 0.2); border-bottom: 2px solid #3b82f6; }
+    .entity-address { background: rgba(168, 85, 247, 0.2); border-bottom: 2px solid #a855f7; }
+    .entity-number { background: rgba(249, 115, 22, 0.2); border-bottom: 2px solid #f97316; }
+    .entity-phone { background: rgba(236, 72, 153, 0.2); border-bottom: 2px solid #ec4899; }
+
+    .placeholder {
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: opacity 0.2s, box-shadow 0.2s;
+    }
+    .placeholder-name { background: #14b8a6; color: white; }
+    .placeholder-email { background: #3b82f6; color: white; }
+    .placeholder-address { background: #a855f7; color: white; }
+    .placeholder-number { background: #f97316; color: white; }
+    .placeholder-phone { background: #ec4899; color: white; }
+
+    .placeholder:hover, .entity-highlight {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .entity-row {
+        transition: background-color 0.15s ease;
+    }
+    .entity-row:hover {
+        background: var(--bg-secondary);
+    }
+
+    /* Highlight without layout shift - using box-shadow instead of ring */
+    .sync-highlight {
+        box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.6), 0 0 8px rgba(20, 184, 166, 0.4) !important;
+    }
+
+    /* Table row highlight */
+    .entity-row.sync-highlight {
+        background: rgba(20, 184, 166, 0.1) !important;
+        box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.4) !important;
+    }
+
+    .comparison-panel {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .stat-card {
+        transition: all 0.3s;
+    }
+    .stat-card:hover {
+        transform: scale(1.05);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="relative py-16 overflow-hidden">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-2 glass-card rounded-full text-sm text-teal-600 dark:text-teal-400 mb-6">
+            <i class="fas fa-shield-alt"></i>
+            Datenschutz-konform
+        </div>
+        <h1 class="text-5xl font-bold mb-4"><span class="gradient-text">Anonymisierung</span></h1>
+        <p class="text-xl text-muted max-w-2xl mx-auto">Erleben Sie unsere KI-gestützte Anonymisierung live</p>
+    </div>
+</section>
+
+<!-- Interactive Demo -->
+<section class="pb-12">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
+            <!-- Header -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-teal-500 to-teal-600 rounded-lg flex items-center justify-center text-white">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold">Live Demo</h2>
+                        <p class="text-muted text-sm">Testen Sie den Prototypen kostenlos</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 bg-teal-500/20 text-teal-600 dark:text-teal-400 text-xs rounded-full font-medium">
+                    <i class="fas fa-flask mr-1"></i> Prototyp
+                </span>
+            </div>
+
+            <!-- Options -->
+            <div class="flex flex-wrap gap-3 mb-6 p-4 bg-section rounded-xl">
+                <span class="text-muted text-sm mr-2 self-center">Anonymisieren:</span>
+                <label class="flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-lg hover:bg-teal-500/10 transition-colors">
+                    <input type="checkbox" id="opt-names" checked class="w-4 h-4 rounded text-teal-500 focus:ring-teal-500">
+                    <span class="text-sm"><span class="inline-block w-3 h-3 rounded bg-teal-500 mr-1"></span>Namen</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-lg hover:bg-blue-500/10 transition-colors">
+                    <input type="checkbox" id="opt-emails" checked class="w-4 h-4 rounded text-blue-500 focus:ring-blue-500">
+                    <span class="text-sm"><span class="inline-block w-3 h-3 rounded bg-blue-500 mr-1"></span>E-Mails</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-lg hover:bg-purple-500/10 transition-colors">
+                    <input type="checkbox" id="opt-addresses" checked class="w-4 h-4 rounded text-purple-500 focus:ring-purple-500">
+                    <span class="text-sm"><span class="inline-block w-3 h-3 rounded bg-purple-500 mr-1"></span>Adressen</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-lg hover:bg-orange-500/10 transition-colors">
+                    <input type="checkbox" id="opt-numbers" checked class="w-4 h-4 rounded text-orange-500 focus:ring-orange-500">
+                    <span class="text-sm"><span class="inline-block w-3 h-3 rounded bg-orange-500 mr-1"></span>Nummern</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-lg hover:bg-pink-500/10 transition-colors">
+                    <input type="checkbox" id="opt-phones" checked class="w-4 h-4 rounded text-pink-500 focus:ring-pink-500">
+                    <span class="text-sm"><span class="inline-block w-3 h-3 rounded bg-pink-500 mr-1"></span>Telefon</span>
+                </label>
+            </div>
+
+            <!-- Input -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium mb-2">Ihr Text:</label>
+                <textarea id="input-text" class="w-full h-40 bg-section border border-[var(--border-color)] rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-teal-500/50 resize-none transition-colors" placeholder="Geben Sie einen Text ein oder nutzen Sie ein Beispiel...">Sehr geehrte Frau Müller,
+
+bezugnehmend auf unser Telefonat vom 15.01.2024 sende ich Ihnen die gewünschten Unterlagen. Sie erreichen mich unter max.schmidt@beispiel.ch oder telefonisch unter 044 123 45 67.
+
+Mit freundlichen Grüssen,
+Max Schmidt
+Bahnhofstrasse 42
+8001 Zürich</textarea>
+            </div>
+
+            <!-- Example buttons -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <span class="text-muted text-sm self-center">Beispiele:</span>
+                <button onclick="loadExample('email')" class="px-3 py-1 text-sm glass-card rounded-lg hover:bg-teal-500/10 transition-colors">
+                    <i class="fas fa-envelope mr-1 text-teal-500"></i> E-Mail
+                </button>
+                <button onclick="loadExample('contract')" class="px-3 py-1 text-sm glass-card rounded-lg hover:bg-teal-500/10 transition-colors">
+                    <i class="fas fa-file-contract mr-1 text-teal-500"></i> Vertrag
+                </button>
+                <button onclick="loadExample('support')" class="px-3 py-1 text-sm glass-card rounded-lg hover:bg-teal-500/10 transition-colors">
+                    <i class="fas fa-headset mr-1 text-teal-500"></i> Support-Ticket
+                </button>
+            </div>
+
+            <button onclick="anonymize()" class="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-teal-500 to-teal-600 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-teal-500/25 transition-all duration-300 hover:scale-105 inline-flex items-center justify-center gap-2">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                Anonymisieren
+            </button>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" class="hidden mt-8">
+            <!-- Stats -->
+            <div id="stats-container" class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+                <!-- Dynamically filled -->
+            </div>
+
+            <!-- Comparison View -->
+            <div class="grid lg:grid-cols-2 gap-6 mb-8">
+                <!-- Original -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-file-alt text-teal-500"></i>
+                        <h3 class="font-semibold">Original</h3>
+                        <span class="text-muted text-sm">(Hover zum Vergleichen)</span>
+                    </div>
+                    <div id="original-display" class="comparison-panel p-4 bg-section rounded-xl leading-relaxed whitespace-pre-wrap">
+                        <!-- Dynamically filled -->
+                    </div>
+                </div>
+
+                <!-- Anonymized -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-user-secret text-teal-500"></i>
+                        <h3 class="font-semibold">Anonymisiert</h3>
+                        <button onclick="copyResult()" class="ml-auto px-3 py-1 text-sm glass-card rounded-lg hover:bg-teal-500/10 transition-colors">
+                            <i class="fas fa-copy mr-1"></i> Kopieren
+                        </button>
+                    </div>
+                    <div id="anonymized-display" class="comparison-panel p-4 bg-section rounded-xl leading-relaxed whitespace-pre-wrap">
+                        <!-- Dynamically filled -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entities Table -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="fas fa-list text-teal-500"></i>
+                    <h3 class="font-semibold">Gefundene Entitäten</h3>
+                    <span id="entity-count" class="px-2 py-0.5 bg-teal-500/20 text-teal-600 dark:text-teal-400 text-xs rounded-full"></span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-[var(--border-color)]">
+                                <th class="text-left py-3 px-4 font-medium text-muted">Kategorie</th>
+                                <th class="text-left py-3 px-4 font-medium text-muted">Original</th>
+                                <th class="text-left py-3 px-4 font-medium text-muted">Ersetzt durch</th>
+                            </tr>
+                        </thead>
+                        <tbody id="entities-table">
+                            <!-- Dynamically filled -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Info Section -->
+<section class="py-16 bg-section">
+    <div class="max-w-5xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-12">Was wird <span class="gradient-text">erkannt?</span></h2>
+
+        <div class="grid md:grid-cols-5 gap-4">
+            <div class="glass-card rounded-xl p-4 text-center">
+                <div class="w-10 h-10 bg-teal-500 rounded-lg flex items-center justify-center mx-auto mb-3 text-white">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 class="font-semibold text-sm mb-1">Namen</h3>
+                <p class="text-muted text-xs">Personen & Firmen</p>
+            </div>
+            <div class="glass-card rounded-xl p-4 text-center">
+                <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mx-auto mb-3 text-white">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3 class="font-semibold text-sm mb-1">E-Mails</h3>
+                <p class="text-muted text-xs">Alle Formate</p>
+            </div>
+            <div class="glass-card rounded-xl p-4 text-center">
+                <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center mx-auto mb-3 text-white">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3 class="font-semibold text-sm mb-1">Adressen</h3>
+                <p class="text-muted text-xs">Strassen & PLZ</p>
+            </div>
+            <div class="glass-card rounded-xl p-4 text-center">
+                <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center mx-auto mb-3 text-white">
+                    <i class="fas fa-hashtag"></i>
+                </div>
+                <h3 class="font-semibold text-sm mb-1">Nummern</h3>
+                <p class="text-muted text-xs">IDs & Daten</p>
+            </div>
+            <div class="glass-card rounded-xl p-4 text-center">
+                <div class="w-10 h-10 bg-pink-500 rounded-lg flex items-center justify-center mx-auto mb-3 text-white">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3 class="font-semibold text-sm mb-1">Telefon</h3>
+                <p class="text-muted text-xs">Alle Formate</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Enterprise CTA -->
+<section class="py-16">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="glass-card rounded-2xl p-10 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-teal-500/5 rounded-full blur-3xl"></div>
+            <div class="relative z-10 flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-1">
+                    <h2 class="text-2xl font-bold mb-3">Enterprise-Lösung gesucht?</h2>
+                    <p class="text-muted mb-4">Massgeschneiderte Anonymisierung für Ihr Unternehmen:</p>
+                    <ul class="text-muted space-y-2 text-sm">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-teal-500"></i> API-Integration & Batch-Verarbeitung</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-teal-500"></i> Branchenspezifische Modelle</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-teal-500"></i> On-Premise oder Cloud</li>
+                    </ul>
+                </div>
+                <a href="{% url 'main:beratung' %}" class="px-8 py-4 bg-gradient-to-r from-teal-500 to-teal-600 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-teal-500/25 transition-all duration-300 whitespace-nowrap">
+                    Beratung anfragen
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const examples = {
+    email: `Sehr geehrte Frau Müller,
+
+bezugnehmend auf unser Telefonat vom 15.01.2024 sende ich Ihnen die gewünschten Unterlagen. Sie erreichen mich unter max.schmidt@beispiel.ch oder telefonisch unter 044 123 45 67.
+
+Mit freundlichen Grüssen,
+Max Schmidt
+Bahnhofstrasse 42
+8001 Zürich`,
+    contract: `KAUFVERTRAG
+
+Zwischen Anna Weber (Verkäuferin), wohnhaft Seestrasse 15, 6300 Zug, und Thomas Huber (Käufer), wohnhaft Hauptstrasse 88, 3000 Bern.
+
+Kontakt Verkäuferin: anna.weber@mail.ch, Tel: 041 555 12 34
+Kontakt Käufer: t.huber@example.com, Tel: 031 444 56 78
+
+Vertragsnummer: 2024-0042
+Kaufpreis: CHF 125000`,
+    support: `Ticket #45892
+Kunde: Peter Meier
+E-Mail: p.meier@firma.ch
+Tel: 079 333 22 11
+
+Betreff: Lieferung nicht erhalten
+
+Guten Tag,
+meine Bestellung Nr. 789456 vom 10.01.2024 ist noch nicht angekommen. Lieferadresse war: Industrieweg 7, 5000 Aarau.
+
+Bitte um Rückmeldung.
+Peter Meier`
+};
+
+let entities = [];
+let entityCounter = { name: 0, email: 0, address: 0, number: 0, phone: 0 };
+
+function loadExample(type) {
+    document.getElementById('input-text').value = examples[type];
+}
+
+function anonymize() {
+    const input = document.getElementById('input-text').value;
+    entities = [];
+    entityCounter = { name: 0, email: 0, address: 0, number: 0, phone: 0 };
+
+    let originalHtml = input;
+    let anonymizedText = input;
+
+    // Process entities
+    if (document.getElementById('opt-emails').checked) {
+        const emailRegex = /[\w.-]+@[\w.-]+\.\w+/g;
+        anonymizedText = processEntity(anonymizedText, emailRegex, 'email', 'E-Mail');
+    }
+
+    if (document.getElementById('opt-phones').checked) {
+        const phoneRegex = /(?:\+41|0)\s?\d{2}\s?\d{3}\s?\d{2}\s?\d{2}/g;
+        anonymizedText = processEntity(anonymizedText, phoneRegex, 'phone', 'Telefon');
+    }
+
+    if (document.getElementById('opt-addresses').checked) {
+        const addressRegex = /(?:[A-ZÄÖÜ][a-zäöü]+(?:strasse|str\.|weg|platz|gasse))\s*\d+(?:,?\s*\d{4}\s*[A-ZÄÖÜ][a-zäöü]+)?/gi;
+        anonymizedText = processEntity(anonymizedText, addressRegex, 'address', 'Adresse');
+
+        const plzRegex = /\b\d{4}\s+[A-ZÄÖÜ][a-zäöü]+\b/g;
+        anonymizedText = processEntity(anonymizedText, plzRegex, 'address', 'Adresse');
+    }
+
+    if (document.getElementById('opt-names').checked) {
+        const nameRegex = /\b(?:Herr|Frau|Dr\.|Prof\.)\s+[A-ZÄÖÜ][a-zäöü]+(?:\s+[A-ZÄÖÜ][a-zäöü]+)?|\b[A-ZÄÖÜ][a-zäöü]+\s+[A-ZÄÖÜ][a-zäöü]+\b/g;
+        anonymizedText = processEntity(anonymizedText, nameRegex, 'name', 'Name');
+    }
+
+    if (document.getElementById('opt-numbers').checked) {
+        const numRegex = /\b(?:Nr\.?|Nummer|#)\s*\d+[-\d]*|\b\d{4,}\b/gi;
+        anonymizedText = processEntity(anonymizedText, numRegex, 'number', 'Nummer');
+    }
+
+    // Build displays
+    buildOriginalDisplay(input);
+    buildAnonymizedDisplay(anonymizedText);
+    buildStats();
+    buildEntitiesTable();
+
+    document.getElementById('results-section').classList.remove('hidden');
+    document.getElementById('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function processEntity(text, regex, type, label) {
+    const matches = [...new Set(text.match(regex) || [])];
+    matches.forEach(match => {
+        if (!entities.find(e => e.original === match)) {
+            entityCounter[type]++;
+            const placeholder = `{anonym_${type}_${entityCounter[type]}}`;
+            entities.push({
+                original: match,
+                placeholder: placeholder,
+                type: type,
+                label: label,
+                id: `entity-${entities.length}`
+            });
+        }
+    });
+
+    entities.filter(e => e.type === type).forEach(entity => {
+        text = text.split(entity.original).join(entity.placeholder);
+    });
+
+    return text;
+}
+
+function buildOriginalDisplay(text) {
+    let html = escapeHtml(text);
+
+    entities.forEach(entity => {
+        const escaped = escapeHtml(entity.original);
+        const highlighted = `<span class="entity-${entity.type} px-1 rounded cursor-pointer transition-all" data-id="${entity.id}" onmouseenter="highlightPair('${entity.id}')" onmouseleave="unhighlightPair('${entity.id}')">${escaped}</span>`;
+        html = html.split(escaped).join(highlighted);
+    });
+
+    document.getElementById('original-display').innerHTML = html;
+}
+
+function buildAnonymizedDisplay(text) {
+    let html = escapeHtml(text);
+
+    entities.forEach(entity => {
+        const placeholder = escapeHtml(entity.placeholder);
+        const badge = `<span class="placeholder placeholder-${entity.type}" data-id="${entity.id}" data-original="${escapeHtml(entity.original)}" onmouseenter="highlightPair('${entity.id}')" onmouseleave="unhighlightPair('${entity.id}')" title="Original: ${escapeHtml(entity.original)}">${entity.label}</span>`;
+        html = html.split(placeholder).join(badge);
+    });
+
+    document.getElementById('anonymized-display').innerHTML = html;
+}
+
+function buildStats() {
+    const container = document.getElementById('stats-container');
+    const stats = [
+        { type: 'name', label: 'Namen', icon: 'fa-user', color: 'teal' },
+        { type: 'email', label: 'E-Mails', icon: 'fa-envelope', color: 'blue' },
+        { type: 'address', label: 'Adressen', icon: 'fa-map-marker-alt', color: 'purple' },
+        { type: 'number', label: 'Nummern', icon: 'fa-hashtag', color: 'orange' },
+        { type: 'phone', label: 'Telefon', icon: 'fa-phone', color: 'pink' }
+    ];
+
+    container.innerHTML = stats.map(s => `
+        <div class="stat-card glass-card rounded-xl p-4 text-center">
+            <div class="w-8 h-8 bg-${s.color}-500/20 rounded-lg flex items-center justify-center mx-auto mb-2">
+                <i class="fas ${s.icon} text-${s.color}-500"></i>
+            </div>
+            <div class="text-2xl font-bold">${entityCounter[s.type]}</div>
+            <div class="text-muted text-xs">${s.label}</div>
+        </div>
+    `).join('');
+}
+
+function buildEntitiesTable() {
+    const table = document.getElementById('entities-table');
+    const colors = { name: 'teal', email: 'blue', address: 'purple', number: 'orange', phone: 'pink' };
+
+    table.innerHTML = entities.map(e => `
+        <tr class="entity-row border-b border-[var(--border-color)] cursor-pointer" data-id="${e.id}" onmouseenter="highlightPair('${e.id}')" onmouseleave="unhighlightPair('${e.id}')">
+            <td class="py-3 px-4">
+                <span class="inline-flex items-center gap-2">
+                    <span class="w-3 h-3 rounded bg-${colors[e.type]}-500"></span>
+                    ${e.label}
+                </span>
+            </td>
+            <td class="py-3 px-4 font-mono text-sm">${escapeHtml(e.original)}</td>
+            <td class="py-3 px-4">
+                <span class="placeholder placeholder-${e.type} text-xs">${e.label}</span>
+            </td>
+        </tr>
+    `).join('');
+
+    document.getElementById('entity-count').textContent = `${entities.length} gefunden`;
+}
+
+function highlightPair(id) {
+    document.querySelectorAll(`[data-id="${id}"]`).forEach(el => {
+        el.classList.add('sync-highlight');
+    });
+}
+
+function unhighlightPair(id) {
+    document.querySelectorAll(`[data-id="${id}"]`).forEach(el => {
+        el.classList.remove('sync-highlight');
+    });
+}
+
+function copyResult() {
+    let text = '';
+    entities.forEach(e => {
+        text = document.getElementById('input-text').value;
+        text = text.split(e.original).join(`{${e.label}}`);
+    });
+
+    const anonymizedEl = document.getElementById('anonymized-display');
+    const tempText = anonymizedEl.innerText;
+    navigator.clipboard.writeText(tempText);
+
+    // Visual feedback
+    const btn = event.target.closest('button');
+    const originalHtml = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-check mr-1"></i> Kopiert!';
+    setTimeout(() => btn.innerHTML = originalHtml, 2000);
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+</script>
+{% endblock %}

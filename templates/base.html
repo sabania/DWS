@@ -1,0 +1,243 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Datenwertschöpfung{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { light: '#f8fafc', dark: '#0f172a' },
+                        secondary: { light: '#e2e8f0', dark: '#1e293b' },
+                        accent: '#0d9488',
+                        teal: { 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e' },
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #e2e8f0;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #e2e8f0;
+            --accent: #0d9488;
+            --accent-light: #14b8a6;
+        }
+        .dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: rgba(255,255,255,0.1);
+            --accent: #14b8a6;
+            --accent-light: #2dd4bf;
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(13, 148, 136, 0.3); }
+            to { box-shadow: 0 0 40px rgba(13, 148, 136, 0.6); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-light {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .dark .glass-light {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+        .dropdown-menu {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .dark .dropdown-menu {
+            background: #1e293b;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(13, 148, 136, 0.15);
+        }
+        .data-grid {
+            background-image:
+                linear-gradient(rgba(13, 148, 136, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(13, 148, 136, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(13, 148, 136, 0.6);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        .text-muted {
+            color: var(--text-secondary);
+        }
+        .bg-section {
+            background: var(--bg-secondary);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="min-h-screen transition-colors duration-300">
+    <!-- Navigation -->
+    <header class="fixed w-full top-0 z-50 glass-light">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="{% url 'main:home' %}" class="flex items-center gap-3 group">
+                    <img src="{% static 'images/logo_new.png' %}" alt="DWS" class="h-16 transition-transform group-hover:scale-105">
+                </a>
+
+                <div class="flex items-center gap-4">
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors" title="Theme wechseln">
+                        <i class="fas fa-sun text-xl text-amber-500 dark:hidden"></i>
+                        <i class="fas fa-moon text-xl text-teal-400 hidden dark:block"></i>
+                    </button>
+
+                    <button class="md:hidden" id="nav-toggle">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+
+                    <nav class="hidden md:block" id="nav-menu">
+                        <ul class="flex items-center gap-8">
+                            <li class="relative group">
+                                <a href="#" class="flex items-center gap-2 py-2 text-muted hover:text-accent transition-colors">
+                                    Über uns <i class="fas fa-chevron-down text-xs"></i>
+                                </a>
+                                <ul class="absolute top-full left-0 mt-2 w-48 dropdown-menu rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
+                                    <li><a href="{% url 'main:philosophie' %}" class="block px-4 py-2 hover:bg-teal-500/10 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"><i class="fas fa-lightbulb mr-2 text-teal-500"></i>Philosophie</a></li>
+                                    <li><a href="{% url 'main:team' %}" class="block px-4 py-2 hover:bg-teal-500/10 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"><i class="fas fa-users mr-2 text-teal-500"></i>Team</a></li>
+                                    <li><a href="{% url 'main:kontakt' %}" class="block px-4 py-2 hover:bg-teal-500/10 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"><i class="fas fa-envelope mr-2 text-teal-500"></i>Kontakt</a></li>
+                                </ul>
+                            </li>
+                            <li class="relative group">
+                                <a href="#" class="flex items-center gap-2 py-2 text-muted hover:text-accent transition-colors">
+                                    Services <i class="fas fa-chevron-down text-xs"></i>
+                                </a>
+                                <ul class="absolute top-full left-0 mt-2 w-48 dropdown-menu rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
+                                    <li><a href="{% url 'main:anonymization' %}" class="block px-4 py-2 hover:bg-teal-500/10 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"><i class="fas fa-user-secret mr-2 text-teal-500"></i>Anonymisierung</a></li>
+                                    <li><a href="{% url 'main:dws_tool' %}" class="block px-4 py-2 hover:bg-teal-500/10 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"><i class="fas fa-tools mr-2 text-teal-500"></i>DWS Tool</a></li>
+                                    <li><a href="{% url 'main:beratung' %}" class="block px-4 py-2 hover:bg-teal-500/10 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"><i class="fas fa-comments mr-2 text-teal-500"></i>Beratung</a></li>
+                                </ul>
+                            </li>
+                            <li class="relative group">
+                                <a href="#" class="flex items-center gap-2 py-2 text-muted hover:text-accent transition-colors">
+                                    Wissen <i class="fas fa-chevron-down text-xs"></i>
+                                </a>
+                                <ul class="absolute top-full left-0 mt-2 w-48 dropdown-menu rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
+                                    <li><a href="{% url 'main:faq_ano' %}" class="block px-4 py-2 hover:bg-teal-500/10 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"><i class="fas fa-question-circle mr-2 text-teal-500"></i>FAQ</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="{% url 'main:kontakt' %}" class="px-6 py-2 bg-gradient-to-r from-teal-500 to-teal-600 text-white rounded-full font-medium hover:shadow-lg hover:shadow-teal-500/25 transition-all duration-300 hover:scale-105">
+                                    Kontakt
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-section border-t border-[var(--border-color)] mt-20">
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <img src="{% static 'images/logo_new.png' %}" alt="DWS" class="h-14 opacity-70">
+                    <span class="text-muted">© 2024 Datenwertschöpfung GmbH</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="{% url 'main:kontakt' %}" class="text-muted hover:text-teal-500 transition-colors">Kontakt</a>
+                    <a href="{% url 'main:impressum' %}" class="text-muted hover:text-teal-500 transition-colors">Impressum</a>
+                    <a href="https://ch.linkedin.com/company/datenwertsch%C3%B6pfung" target="_blank" class="text-muted hover:text-teal-500 transition-colors text-xl">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        // Check saved theme or system preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        }
+
+        themeToggle?.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+        });
+
+        // Mobile nav toggle
+        document.getElementById('nav-toggle')?.addEventListener('click', () => {
+            document.getElementById('nav-menu').classList.toggle('hidden');
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-up');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Impressum - Datenwertschöpfung{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="relative py-24 overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <h1 class="text-5xl font-bold mb-4"><span class="gradient-text">Impressum</span></h1>
+        <p class="text-xl text-muted max-w-2xl mx-auto">Rechtliche Informationen</p>
+    </div>
+</section>
+
+<!-- Impressum Content -->
+<section class="pb-24">
+    <div class="max-w-3xl mx-auto px-6">
+        <div class="space-y-8">
+            <!-- Firma -->
+            <div class="glass-card rounded-2xl p-8">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-teal-500/20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-building text-teal-500"></i>
+                    </div>
+                    Firma
+                </h2>
+                <div class="text-muted pl-13 space-y-1">
+                    <p class="font-semibold text-[var(--text-primary)]">Datenwertschöpfung GmbH</p>
+                    <p>Aerdimur 4</p>
+                    <p>7214 Grüsch</p>
+                    <p>Schweiz</p>
+                </div>
+            </div>
+
+            <!-- Handelsregister -->
+            <div class="glass-card rounded-2xl p-8">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-teal-500/20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-file-alt text-teal-500"></i>
+                    </div>
+                    Handelsregister
+                </h2>
+                <div class="text-muted pl-13 space-y-1">
+                    <p>Eingetragen im Handelsregister des Kantons Graubünden</p>
+                    <p>Unternehmensidentifikationsnummer (UID): <span class="font-mono">CHE-190.642.733</span></p>
+                </div>
+            </div>
+
+            <!-- Hosting -->
+            <div class="glass-card rounded-2xl p-8">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-teal-500/20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-server text-teal-500"></i>
+                    </div>
+                    Hosting & Datenspeicherung
+                </h2>
+                <div class="text-muted pl-13 space-y-1">
+                    <p>Server-Standort: Wädenswil, Schweiz</p>
+                    <p class="text-sm">Hosting durch djangoeurope.com</p>
+                </div>
+            </div>
+
+            <!-- Datenschutz -->
+            <div class="glass-card rounded-2xl p-8">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-teal-500/20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-teal-500"></i>
+                    </div>
+                    Datenschutz
+                </h2>
+                <div class="text-muted pl-13 space-y-3">
+                    <p>Bei der Nutzung unserer Dienste werden folgende Daten erfasst:</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-teal-500 mt-1"></i>
+                            <span>Zeitpunkt und Dauer des Besuchs</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-teal-500 mt-1"></i>
+                            <span>Aufgerufene Seiten</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-teal-500 mt-1"></i>
+                            <span>Zur Anonymisierung eingegebene Texte</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-teal-500 mt-1"></i>
+                            <span>Geräte- und Betriebssysteminformationen</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-teal-500 mt-1"></i>
+                            <span>IP-Adresse</span>
+                        </li>
+                    </ul>
+                    <p class="pt-2">Diese Informationen werden nicht an Dritte weitergegeben.</p>
+                </div>
+            </div>
+
+            <!-- Kontakt Link -->
+            <div class="text-center pt-8">
+                <p class="text-muted mb-4">Haben Sie Fragen?</p>
+                <a href="{% url 'main:kontakt' %}" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-teal-600 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-teal-500/25 transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-envelope"></i>
+                    Kontakt aufnehmen
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

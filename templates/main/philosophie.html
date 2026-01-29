@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}Philosophie - Datenwertschöpfung{% endblock %}
+
+{% block content %}
+<!-- Hero with large statement -->
+<section class="relative min-h-[60vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0 data-grid opacity-50"></div>
+    <div class="absolute top-20 right-10 w-72 h-72 bg-teal-500/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-10 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-6 py-24 relative z-10">
+        <div class="max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-4 py-2 glass-card rounded-full text-sm text-teal-600 dark:text-teal-400 mb-8">
+                <i class="fas fa-compass"></i>
+                Unsere DNA
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                Daten verstehen.<br>
+                <span class="gradient-text">Werte schaffen.</span>
+            </h1>
+            <p class="text-xl text-muted max-w-2xl leading-relaxed">
+                Wir verbinden wissenschaftliche Methodik mit unternehmerischem Denken –
+                für Lösungen, die wirklich funktionieren.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Story Section - Zigzag Layout -->
+<section class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Block 1: Left Icon, Right Text -->
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-32">
+            <div class="relative">
+                <div class="aspect-square max-w-md mx-auto lg:mx-0 relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-3xl transform rotate-6"></div>
+                    <div class="absolute inset-0 glass-card rounded-3xl flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-24 h-24 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-6 animate-float">
+                                <i class="fas fa-rocket text-4xl text-white"></i>
+                            </div>
+                            <p class="text-4xl font-bold gradient-text">2022</p>
+                            <p class="text-muted">Gründung</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <span class="text-teal-500 font-semibold text-sm tracking-wider uppercase mb-4 block">Unsere Geschichte</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Zwei Forscherinnen,<br>eine Vision</h2>
+                <p class="text-muted text-lg leading-relaxed mb-6">
+                    Datenwertschöpfung wurde von Daniela und Simone gegründet – beide aus Unternehmerfamilien
+                    und ausgebildete Forscherinnen. Diese einzigartige Kombination prägt unseren Ansatz:
+                    Wissenschaftliche Präzision trifft auf praktische Geschäftsorientierung.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 glass-card rounded-full text-sm"><i class="fas fa-graduation-cap text-teal-500 mr-2"></i>Promoviert</span>
+                    <span class="px-4 py-2 glass-card rounded-full text-sm"><i class="fas fa-briefcase text-teal-500 mr-2"></i>Unternehmerinnen</span>
+                    <span class="px-4 py-2 glass-card rounded-full text-sm"><i class="fas fa-flask text-teal-500 mr-2"></i>Forscherinnen</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 2: Right Icon, Left Text (reversed) -->
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-32">
+            <div class="lg:order-2 relative">
+                <div class="aspect-square max-w-md mx-auto lg:mx-0 lg:ml-auto relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-pink-500/20 to-pink-600/20 rounded-3xl transform -rotate-6"></div>
+                    <div class="absolute inset-0 glass-card rounded-3xl flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <div class="w-24 h-24 bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-6 animate-float" style="animation-delay: 1s;">
+                                <i class="fas fa-lightbulb text-4xl text-white"></i>
+                            </div>
+                            <p class="text-lg font-semibold">Kreativität</p>
+                            <p class="text-lg font-semibold">Pragmatismus</p>
+                            <p class="text-lg font-semibold">Qualität</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:order-1">
+                <span class="text-pink-500 font-semibold text-sm tracking-wider uppercase mb-4 block">Unser Ansatz</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Interdisziplinär denken,<br>praktisch handeln</h2>
+                <p class="text-muted text-lg leading-relaxed mb-6">
+                    Wir glauben an Kreativität, Pragmatismus und Qualitätsbewusstsein. Unser interdisziplinärer
+                    Ansatz ermöglicht es uns, komplexe Datenprobleme aus verschiedenen Perspektiven zu betrachten
+                    und innovative Lösungen zu entwickeln.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3 text-muted">
+                        <i class="fas fa-check-circle text-pink-500"></i>
+                        Komplexe Probleme aus verschiedenen Blickwinkeln
+                    </li>
+                    <li class="flex items-center gap-3 text-muted">
+                        <i class="fas fa-check-circle text-pink-500"></i>
+                        Lösungen, die in der Praxis funktionieren
+                    </li>
+                    <li class="flex items-center gap-3 text-muted">
+                        <i class="fas fa-check-circle text-pink-500"></i>
+                        Wissenschaftliche Methodik, geschäftlicher Fokus
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Block 3: Left Icon, Right Text -->
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div class="relative">
+                <div class="aspect-square max-w-md mx-auto lg:mx-0 relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-green-500/20 to-green-600/20 rounded-3xl transform rotate-3"></div>
+                    <div class="absolute inset-0 glass-card rounded-3xl flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <div class="w-24 h-24 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 animate-float" style="animation-delay: 2s;">
+                                <i class="fas fa-microchip text-4xl text-white"></i>
+                            </div>
+                            <p class="text-muted text-sm mb-2">Wir setzen ein, was</p>
+                            <p class="text-2xl font-bold">wirklich funktioniert</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <span class="text-green-500 font-semibold text-sm tracking-wider uppercase mb-4 block">Technologie</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">AI mit Bedacht,<br>nicht nach Hype</h2>
+                <p class="text-muted text-lg leading-relaxed mb-6">
+                    Wir wählen AI-Modelle nicht nach Hype, sondern nach optimalen Resultaten. Unsere Produkte
+                    sind benutzerfreundlich und auf echten Mehrwert ausgerichtet. Wir hinterfragen kritisch
+                    und setzen nur ein, was wirklich funktioniert.
+                </p>
+                <div class="glass-card rounded-xl p-6">
+                    <p class="text-muted italic">
+                        "Nicht jedes Problem braucht AI – aber wenn, dann richtig."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values Section - Full Width -->
+<section class="py-24 bg-section relative overflow-hidden">
+    <div class="absolute top-0 left-1/2 w-96 h-96 bg-teal-500/5 rounded-full blur-3xl -translate-x-1/2"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+            <span class="text-teal-500 font-semibold text-sm tracking-wider uppercase mb-4 block">Was uns leitet</span>
+            <h2 class="text-3xl md:text-4xl font-bold">Unsere <span class="gradient-text">Werte</span></h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-card rounded-2xl p-8 text-center card-hover group">
+                <div class="w-16 h-16 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-gem text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Qualität</h3>
+                <p class="text-muted text-sm">Qualität vor Quantität – immer.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 text-center card-hover group">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-eye text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Transparenz</h3>
+                <p class="text-muted text-sm">Offene Kommunikation und Vertrauen.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 text-center card-hover group">
+                <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-bolt text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Innovation</h3>
+                <p class="text-muted text-sm">Pragmatische, sinnvolle Neuerungen.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 text-center card-hover group">
+                <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-shield-alt text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Datenschutz</h3>
+                <p class="text-muted text-sm">Als Grundprinzip, nicht als Afterthought.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-24">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold mb-6">Neugierig geworden?</h2>
+        <p class="text-muted text-lg mb-8">Lernen Sie das Team kennen oder nehmen Sie direkt Kontakt auf.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="{% url 'main:team' %}" class="px-8 py-4 bg-gradient-to-r from-teal-500 to-teal-600 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-teal-500/25 transition-all duration-300 hover:scale-105 inline-flex items-center gap-2">
+                <i class="fas fa-users"></i>
+                Zum Team
+            </a>
+            <a href="{% url 'main:kontakt' %}" class="px-8 py-4 glass-card rounded-xl font-semibold hover:bg-teal-500/10 transition-all duration-300 inline-flex items-center gap-2">
+                <i class="fas fa-envelope"></i>
+                Kontakt
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block title %}Kontakt - Datenwertschöpfung{% endblock %}
+
+{% block content %}
+<!-- Hero with Split Design -->
+<section class="relative min-h-[80vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0 data-grid opacity-50"></div>
+    <div class="absolute top-20 right-20 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-20 w-72 h-72 bg-pink-500/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-6 py-24 relative z-10 w-full">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <!-- Left: Text -->
+            <div>
+                <div class="inline-flex items-center gap-2 px-4 py-2 glass-card rounded-full text-sm text-teal-600 dark:text-teal-400 mb-8">
+                    <i class="fas fa-comments"></i>
+                    Sprechen wir
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    Lassen Sie uns<br>
+                    <span class="gradient-text">zusammenarbeiten</span>
+                </h1>
+                <p class="text-xl text-muted mb-8 leading-relaxed">
+                    Ob Projekt, Frage oder einfach nur ein Gespräch über Daten –
+                    wir freuen uns von Ihnen zu hören.
+                </p>
+
+                <!-- Quick Contact Cards -->
+                <div class="space-y-4">
+                    <a href="mailto:info@d-ws.ch" class="group flex items-center gap-4 glass-card rounded-2xl p-5 hover:shadow-lg hover:shadow-teal-500/10 transition-all duration-300">
+                        <div class="w-14 h-14 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                            <i class="fas fa-envelope text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold group-hover:text-teal-500 transition-colors">E-Mail schreiben</p>
+                            <p class="text-teal-600 dark:text-teal-400">info@d-ws.ch</p>
+                        </div>
+                        <i class="fas fa-arrow-right text-muted group-hover:text-teal-500 group-hover:translate-x-1 transition-all"></i>
+                    </a>
+
+                    <a href="https://ch.linkedin.com/company/datenwertsch%C3%B6pfung" target="_blank" class="group flex items-center gap-4 glass-card rounded-2xl p-5 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
+                        <div class="w-14 h-14 bg-gradient-to-br from-[#0077b5] to-[#005fa3] rounded-xl flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold group-hover:text-[#0077b5] transition-colors">LinkedIn folgen</p>
+                            <p class="text-muted">Datenwertschöpfung GmbH</p>
+                        </div>
+                        <i class="fas fa-arrow-right text-muted group-hover:text-[#0077b5] group-hover:translate-x-1 transition-all"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Location Card -->
+            <div class="relative">
+                <div class="absolute inset-0 bg-gradient-to-br from-teal-500/10 to-pink-500/10 rounded-3xl transform rotate-3"></div>
+                <div class="glass-card rounded-3xl p-8 md:p-12 relative">
+                    <!-- Swiss Flag Visual -->
+                    <div class="flex items-center justify-center mb-8">
+                        <div class="w-24 h-24 bg-red-600 rounded-2xl flex items-center justify-center relative shadow-lg">
+                            <div class="absolute w-14 h-5 bg-white rounded-sm"></div>
+                            <div class="absolute w-5 h-14 bg-white rounded-sm"></div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold mb-2">Unser Standort</h2>
+                        <p class="text-muted">100% Swiss Made</p>
+                    </div>
+
+                    <div class="space-y-4 text-center">
+                        <div>
+                            <p class="font-semibold text-lg">Datenwertschöpfung GmbH</p>
+                            <p class="text-muted">Aerdimur 4</p>
+                            <p class="text-muted">7214 Grüsch</p>
+                            <p class="text-muted">Schweiz</p>
+                        </div>
+
+                        <div class="pt-6 border-t border-[var(--border-color)]">
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <span class="px-4 py-2 bg-red-500/10 text-red-500 rounded-full text-sm font-medium inline-flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                                    Swiss Hosting
+                                </span>
+                                <span class="px-4 py-2 bg-green-500/10 text-green-500 rounded-full text-sm font-medium inline-flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    DSGVO-konform
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What to expect -->
+<section class="py-24 bg-section">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <span class="text-teal-500 font-semibold text-sm tracking-wider uppercase mb-4 block">Ablauf</span>
+            <h2 class="text-3xl md:text-4xl font-bold">Was Sie <span class="gradient-text">erwartet</span></h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Step 1 -->
+            <div class="relative">
+                <div class="glass-card rounded-2xl p-8 h-full card-hover">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center text-white font-bold shadow-lg">
+                        1
+                    </div>
+                    <div class="pt-4">
+                        <div class="w-12 h-12 bg-teal-500/10 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-paper-plane text-teal-500 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Kontakt aufnehmen</h3>
+                        <p class="text-muted">Schreiben Sie uns eine E-Mail mit Ihrem Anliegen. Wir melden uns innert 24h.</p>
+                    </div>
+                </div>
+                <div class="hidden md:block absolute top-1/2 -right-4 transform translate-x-1/2">
+                    <i class="fas fa-chevron-right text-teal-500/30 text-2xl"></i>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative">
+                <div class="glass-card rounded-2xl p-8 h-full card-hover">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center text-white font-bold shadow-lg">
+                        2
+                    </div>
+                    <div class="pt-4">
+                        <div class="w-12 h-12 bg-pink-500/10 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-comments text-pink-500 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Erstgespräch</h3>
+                        <p class="text-muted">In einem kurzen Gespräch verstehen wir Ihre Bedürfnisse und Herausforderungen.</p>
+                    </div>
+                </div>
+                <div class="hidden md:block absolute top-1/2 -right-4 transform translate-x-1/2">
+                    <i class="fas fa-chevron-right text-teal-500/30 text-2xl"></i>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative">
+                <div class="glass-card rounded-2xl p-8 h-full card-hover">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center text-white font-bold shadow-lg">
+                        3
+                    </div>
+                    <div class="pt-4">
+                        <div class="w-12 h-12 bg-green-500/10 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-handshake text-green-500 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Lösungsvorschlag</h3>
+                        <p class="text-muted">Wir präsentieren einen massgeschneiderten Vorschlag, der zu Ihnen passt.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-24">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+        <div class="glass-card rounded-3xl p-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-teal-500/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-pink-500/5 rounded-full blur-3xl"></div>
+
+            <div class="relative z-10">
+                <div class="w-20 h-20 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-8 animate-float">
+                    <i class="fas fa-envelope-open-text text-3xl text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">Bereit loszulegen?</h2>
+                <p class="text-muted text-lg mb-8 max-w-xl mx-auto">
+                    Schreiben Sie uns – gemeinsam finden wir heraus, wie wir Ihre Daten zum Sprechen bringen.
+                </p>
+                <a href="mailto:info@d-ws.ch" class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-teal-500 to-teal-600 text-white rounded-xl font-semibold hover:shadow-2xl hover:shadow-teal-500/25 transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-paper-plane"></i>
+                    E-Mail schreiben
+                </a>
+            </div>
+        </div>
+
+        <!-- Link zu Impressum -->
+        <div class="mt-12">
+            <a href="{% url 'main:impressum' %}" class="text-muted hover:text-teal-500 transition-colors inline-flex items-center gap-2">
+                <i class="fas fa-file-alt"></i>
+                Impressum & rechtliche Informationen
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

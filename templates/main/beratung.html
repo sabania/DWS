@@ -1,0 +1,314 @@
+{% extends 'base.html' %}
+
+{% block title %}Beratung - Datenwertschöpfung{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="relative min-h-[60vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0 data-grid opacity-50"></div>
+    <div class="absolute top-20 right-10 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 left-20 w-72 h-72 bg-pink-500/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-6 py-24 relative z-10 w-full">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 px-4 py-2 glass-card rounded-full text-sm text-teal-600 dark:text-teal-400 mb-8">
+                    <i class="fas fa-handshake"></i>
+                    Partnerschaft
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    Ihre <span class="gradient-text">Daten-Partner</span>
+                </h1>
+                <p class="text-xl text-muted mb-8 leading-relaxed">
+                    Ratgeberinnen, Ideen-Komplizinnen und Sparring-Partner –
+                    wir begleiten Sie auf Ihrer Datenreise.
+                </p>
+                <a href="{% url 'main:kontakt' %}" class="px-8 py-4 bg-gradient-to-r from-teal-500 to-teal-600 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-teal-500/25 transition-all duration-300 hover:scale-105 inline-flex items-center gap-2">
+                    <i class="fas fa-calendar"></i>
+                    Gespräch vereinbaren
+                </a>
+            </div>
+
+            <!-- Visual -->
+            <div class="hidden lg:block relative">
+                <div class="glass-card rounded-3xl p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="flex -space-x-3">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center text-white font-bold ring-4 ring-[var(--bg-card)]">S</div>
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center text-white font-bold ring-4 ring-[var(--bg-card)]">D</div>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Simone & Daniela</p>
+                            <p class="text-muted text-sm">Ihre Beraterinnen</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-teal-500/10 rounded-lg">
+                            <i class="fas fa-lightbulb text-teal-500"></i>
+                            <span class="text-sm">Strategische Beratung</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-pink-500/10 rounded-lg">
+                            <i class="fas fa-code text-pink-500"></i>
+                            <span class="text-sm">Technische Umsetzung</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-green-500/10 rounded-lg">
+                            <i class="fas fa-chart-line text-green-500"></i>
+                            <span class="text-sm">Datenanalyse</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What we work with -->
+<section class="py-24 bg-section">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <span class="text-teal-500 font-semibold text-sm tracking-wider uppercase mb-4 block">Datentypen</span>
+            <h2 class="text-3xl md:text-4xl font-bold">Womit wir <span class="gradient-text">arbeiten</span></h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Tabular -->
+            <div class="glass-card rounded-3xl p-8 card-hover group relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 rounded-full blur-2xl group-hover:bg-teal-500/20 transition-colors"></div>
+                <div class="relative">
+                    <div class="w-16 h-16 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform text-white">
+                        <i class="fas fa-table text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Tabellarische Daten</h3>
+                    <p class="text-muted mb-6">
+                        Strukturierte Daten aus verschiedenen Quellen – wir bringen Ordnung ins Chaos.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-full text-sm">Excel</span>
+                        <span class="px-3 py-1 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-full text-sm">CSV</span>
+                        <span class="px-3 py-1 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-full text-sm">SQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents -->
+            <div class="glass-card rounded-3xl p-8 card-hover group relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500/10 rounded-full blur-2xl group-hover:bg-pink-500/20 transition-colors"></div>
+                <div class="relative">
+                    <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform text-white">
+                        <i class="fas fa-file-pdf text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Dokumente</h3>
+                    <p class="text-muted mb-6">
+                        PDF-Extraktion und -Analyse. Wir machen unstrukturierte Dokumente nutzbar.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-pink-500/10 text-pink-600 dark:text-pink-400 rounded-full text-sm">PDF</span>
+                        <span class="px-3 py-1 bg-pink-500/10 text-pink-600 dark:text-pink-400 rounded-full text-sm">Word</span>
+                        <span class="px-3 py-1 bg-pink-500/10 text-pink-600 dark:text-pink-400 rounded-full text-sm">Text</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Images -->
+            <div class="glass-card rounded-3xl p-8 card-hover group relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl group-hover:bg-purple-500/20 transition-colors"></div>
+                <div class="relative">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform text-white">
+                        <i class="fas fa-image text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Bildformate</h3>
+                    <p class="text-muted mb-6">
+                        OCR und Bildanalyse. Wir extrahieren Informationen aus visuellen Quellen.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-full text-sm">JPG/PNG</span>
+                        <span class="px-3 py-1 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-full text-sm">Scans</span>
+                        <span class="px-3 py-1 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-full text-sm">OCR</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process -->
+<section class="py-24">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <span class="text-teal-500 font-semibold text-sm tracking-wider uppercase mb-4 block">Zusammenarbeit</span>
+            <h2 class="text-3xl md:text-4xl font-bold">So arbeiten wir <span class="gradient-text">zusammen</span></h2>
+        </div>
+
+        <!-- Timeline -->
+        <div class="relative">
+            <!-- Line -->
+            <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-teal-500 via-pink-500 to-green-500"></div>
+
+            <!-- Step 1 -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16 relative">
+                <div class="md:text-right md:pr-12">
+                    <span class="text-teal-500 font-semibold text-sm tracking-wider uppercase mb-2 block">Schritt 1</span>
+                    <h3 class="text-2xl font-bold mb-4">Erstgespräch</h3>
+                    <p class="text-muted">
+                        Wir lernen uns kennen und verstehen Ihre Situation. Was sind Ihre Ziele?
+                        Welche Daten haben Sie? Wo drückt der Schuh?
+                    </p>
+                </div>
+                <div class="hidden md:flex items-center justify-start pl-12">
+                    <div class="w-16 h-16 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
+                        <i class="fas fa-comments text-2xl"></i>
+                    </div>
+                </div>
+                <!-- Dot -->
+                <div class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-teal-500 rounded-full ring-4 ring-[var(--bg-primary)]"></div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16 relative">
+                <div class="hidden md:flex items-center justify-end pr-12">
+                    <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
+                        <i class="fas fa-lightbulb text-2xl"></i>
+                    </div>
+                </div>
+                <div class="md:pl-12">
+                    <span class="text-pink-500 font-semibold text-sm tracking-wider uppercase mb-2 block">Schritt 2</span>
+                    <h3 class="text-2xl font-bold mb-4">Analyse & Konzept</h3>
+                    <p class="text-muted">
+                        Wir analysieren Ihre Daten und entwickeln ein Konzept. Sie erhalten einen
+                        klaren Vorschlag mit Umfang, Zeitplan und Kosten.
+                    </p>
+                </div>
+                <div class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-pink-500 rounded-full ring-4 ring-[var(--bg-primary)]"></div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="grid md:grid-cols-2 gap-8 relative">
+                <div class="md:text-right md:pr-12">
+                    <span class="text-green-500 font-semibold text-sm tracking-wider uppercase mb-2 block">Schritt 3</span>
+                    <h3 class="text-2xl font-bold mb-4">Umsetzung & Support</h3>
+                    <p class="text-muted">
+                        Wir setzen die Lösung um und begleiten Sie bei der Einführung.
+                        Auch nach Projektabschluss stehen wir für Fragen bereit.
+                    </p>
+                </div>
+                <div class="hidden md:flex items-center justify-start pl-12">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
+                        <i class="fas fa-rocket text-2xl"></i>
+                    </div>
+                </div>
+                <div class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-green-500 rounded-full ring-4 ring-[var(--bg-primary)]"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-24 bg-section">
+    <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <span class="text-teal-500 font-semibold text-sm tracking-wider uppercase mb-4 block">Wissen</span>
+            <h2 class="text-3xl md:text-4xl font-bold">Häufige <span class="gradient-text">Fragen</span></h2>
+        </div>
+
+        <div class="space-y-4">
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <button class="w-full p-6 text-left flex items-center justify-between group" onclick="toggleFaq(this)">
+                    <span class="font-semibold flex items-center gap-3">
+                        <div class="w-8 h-8 bg-teal-500/10 rounded-lg flex items-center justify-center group-hover:bg-teal-500/20 transition-colors">
+                            <i class="fas fa-question text-teal-500"></i>
+                        </div>
+                        Was können wir für Sie tun?
+                    </span>
+                    <i class="fas fa-chevron-down text-muted transition-transform duration-300"></i>
+                </button>
+                <div class="faq-answer hidden px-6 pb-6">
+                    <p class="text-muted pl-11">Wir helfen Ihnen bei der Datenbereinigung, Analyse und Visualisierung. Egal ob Sie eine einmalige Auswertung benötigen oder einen kontinuierlichen Prozess etablieren möchten.</p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <button class="w-full p-6 text-left flex items-center justify-between group" onclick="toggleFaq(this)">
+                    <span class="font-semibold flex items-center gap-3">
+                        <div class="w-8 h-8 bg-pink-500/10 rounded-lg flex items-center justify-center group-hover:bg-pink-500/20 transition-colors">
+                            <i class="fas fa-question text-pink-500"></i>
+                        </div>
+                        Welche Datenformate unterstützen Sie?
+                    </span>
+                    <i class="fas fa-chevron-down text-muted transition-transform duration-300"></i>
+                </button>
+                <div class="faq-answer hidden px-6 pb-6">
+                    <p class="text-muted pl-11">Wir arbeiten mit tabellarischen Daten (Excel, CSV), PDFs und Bildern. Auch unstrukturierte Daten können wir für Sie aufbereiten.</p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <button class="w-full p-6 text-left flex items-center justify-between group" onclick="toggleFaq(this)">
+                    <span class="font-semibold flex items-center gap-3">
+                        <div class="w-8 h-8 bg-green-500/10 rounded-lg flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
+                            <i class="fas fa-question text-green-500"></i>
+                        </div>
+                        Wie läuft eine Zusammenarbeit ab?
+                    </span>
+                    <i class="fas fa-chevron-down text-muted transition-transform duration-300"></i>
+                </button>
+                <div class="faq-answer hidden px-6 pb-6">
+                    <p class="text-muted pl-11">Wir starten mit einem Erstgespräch, um Ihre Bedürfnisse zu verstehen. Danach erarbeiten wir gemeinsam eine Lösung, die zu Ihrem Budget und Zeitplan passt.</p>
+                </div>
+            </div>
+
+            {% for faq in faqs %}
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <button class="w-full p-6 text-left flex items-center justify-between group" onclick="toggleFaq(this)">
+                    <span class="font-semibold flex items-center gap-3">
+                        <div class="w-8 h-8 bg-purple-500/10 rounded-lg flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                            <i class="fas fa-question text-purple-500"></i>
+                        </div>
+                        {{ faq.question }}
+                    </span>
+                    <i class="fas fa-chevron-down text-muted transition-transform duration-300"></i>
+                </button>
+                <div class="faq-answer hidden px-6 pb-6">
+                    <p class="text-muted pl-11">{{ faq.answer }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-24">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+        <div class="glass-card rounded-3xl p-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-teal-500/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-pink-500/5 rounded-full blur-3xl"></div>
+
+            <div class="relative z-10">
+                <div class="flex justify-center -space-x-4 mb-8">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center text-white text-xl font-bold ring-4 ring-[var(--bg-card)]">S</div>
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center text-white text-xl font-bold ring-4 ring-[var(--bg-card)]">D</div>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">Lassen Sie uns reden</h2>
+                <p class="text-muted text-lg mb-8 max-w-xl mx-auto">
+                    Ein unverbindliches Gespräch kostet nichts – ausser vielleicht ein paar gute Ideen.
+                </p>
+                <a href="{% url 'main:kontakt' %}" class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-teal-500 to-teal-600 text-white rounded-xl font-semibold hover:shadow-2xl hover:shadow-teal-500/25 transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-calendar"></i>
+                    Beratungsgespräch vereinbaren
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const icon = btn.querySelector('.fa-chevron-down');
+    answer.classList.toggle('hidden');
+    icon.classList.toggle('rotate-180');
+}
+</script>
+{% endblock %}
