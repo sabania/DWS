@@ -86,6 +86,7 @@ DWS/
 - Tailwind CSS (via CDN)
 - Font Awesome Icons
 - SQLite (Entwicklung)
+- Pillow (für ImageField im TeamMember Model - ermöglicht Foto-Upload via Admin)
 
 ## Lizenz
 

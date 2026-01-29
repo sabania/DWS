@@ -5,7 +5,7 @@ class TeamMember(models.Model):
     name = models.CharField(max_length=100)
     title = models.CharField(max_length=200)
     bio = models.TextField()
-    photo_filename = models.CharField(max_length=100, blank=True, help_text="Dateiname in static/images/")
+    photo = models.ImageField(upload_to='team/', blank=True, null=True)
     linkedin_url = models.URLField(blank=True)
     order = models.IntegerField(default=0)
 
